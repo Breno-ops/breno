@@ -1,0 +1,34 @@
+<div class="auth-container">
+    <h2>Meus Dados</h2>
+
+    <form action="/bank/meus-dados" method="POST">
+
+        <div class="form-control">
+            <label for="nome">Nome completo:</label>
+            <input type="text" name="nome" value="{{conta.nome}}" required>
+        </div>
+
+        <div class="form-control">
+            <label for="email">E-mail:</label>
+            <input type="email" name="email" value="{{conta.email}}" required>
+        </div>
+
+        <div class="form-control">
+            <label for="cpf">CPF:</label>
+            <input type="text" value="{{conta.cpf}}" disabled>
+            <small>O CPF não pode ser alterado.</small>
+        </div>
+
+        <div class="form-control">
+            <label for="celular">Celular:</label>
+            <input type="text" name="celular" value="{{conta.celular}}">
+        </div>
+
+        <button type="submit" class="btn-salvar">Salvar alterações</button>
+
+        {{#if messages.message}}
+        <p class="success-msg">{{messages.message}}</p>
+        {{/if}}
+
+    </form>
+</div>

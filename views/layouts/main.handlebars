@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Pensamentos</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav id="navbar">
+       <a href="/bank/dashboard" id="logo">
+        <img src="/img/logo.png" alt="Banco Pensamentos" height="70">
+    </a>
+    <h1 class="titulo-banco">Banco Universitário</h1>
+
+        <ul>
+            {{#if session.userid}}
+                <li><a href="/bank/dashboard">Dashboard</a></li>
+                <li><a href="/logout">Sair</a></li>
+            {{else}}
+                <li><a href="/login">Entrar</a></li>
+                <li><a href="/register">Registrar</a></li>
+            {{/if}}
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        {{#if messages.message}}
+            <div class="message">{{messages.message}}</div>
+        {{/if}}
+
+        {{{body}}}
+    </div>
+
+</body>
+</html>

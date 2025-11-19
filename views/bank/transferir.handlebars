@@ -1,0 +1,22 @@
+<div class="nk-form-page">
+    <h2>Transferir</h2>
+
+    <form action="/bank/transferir" method="POST">
+
+        <div class="nk-input">
+            <label>CPF Destino</label>
+            <input type="text" name="cpfDestino" placeholder="000.000.000-00" required>
+        </div>
+
+        <div class="nk-input">
+            <label>Valor</label>
+            <input type="number" step="0.01" name="valor" placeholder="0,00" required>
+        </div>
+
+        <button class="nk-btn" type="submit">Enviar Transferência</button>
+    </form>
+
+    <a class="nk-voltar" href="/bank/dashboard">
+        <i class="bi bi-arrow-left"></i> Voltar
+    </a>
+</div>

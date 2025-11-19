@@ -1,0 +1,40 @@
+<div class="auth-container">
+    <h2>Criar Conta Bancária</h2>
+
+    <form action="/register" method="POST">
+
+        <div class="form-control">
+            <label for="nome">Nome completo:</label>
+            <input type="text" name="nome" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="form-control">
+            <label for="email">E-mail:</label>
+            <input type="email" name="email" placeholder="Digite seu email" required>
+        </div>
+
+        <div class="form-control">
+            <label for="cpf">CPF:</label>
+            <input type="text" name="cpf" placeholder="000.000.000-00" required>
+        </div>
+
+        <div class="form-control">
+            <label for="celular">Celular:</label>
+            <input type="text" name="celular" placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="form-control">
+            <label for="senha">Senha:</label>
+            <input type="password" name="senha" placeholder="Crie sua senha" required>
+        </div>
+
+        <div class="form-control">
+            <label for="confirmsenha">Confirmar senha:</label>
+            <input type="password" name="confirmsenha" placeholder="Confirme sua senha" required>
+        </div>
+
+        <input type="submit" value="Cadastrar">
+
+        <p>Já tem conta? <a href="/login">Clique aqui</a></p>
+    </form>
+</div>

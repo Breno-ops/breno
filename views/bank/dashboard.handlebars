@@ -1,0 +1,55 @@
+<div class="nk-dashboard">
+
+    <h2 class="nk-bemvindo">Olá, {{conta.nome}} 👋</h2>
+
+    <!-- SALDO -->
+<div class="nk-saldo-box">
+  <p class="label">Saldo disponível</p>
+  <p class="saldo">
+    R$ {{conta.saldo}}
+  </p>
+</div>
+
+    <!-- MENU PRINCIPAL -->
+    <div class="nk-menu-principal">
+        <a href="/bank/depositar" class="nk-menu-item">
+            <i class="bi bi-arrow-down-circle"></i>
+            <span>Depositar</span>
+        </a>
+
+        <a href="/bank/sacar" class="nk-menu-item">
+            <i class="bi bi-arrow-up-circle"></i>
+            <span>Sacar</span>
+        </a>
+
+        <a href="/bank/transferir" class="nk-menu-item">
+            <i class="bi bi-send"></i>
+            <span>Transferir</span>
+        </a>
+
+
+
+        <a href="/bank/meus-dados" class="nk-menu-item">
+            <i class="bi bi-person-circle"></i>
+            <span>Meus Dados</span>
+        </a>
+
+    </div>
+
+    <hr class="nk-divider" />
+
+    <h3>Últimas transações</h3>
+
+    <ul class="nk-extrato">
+        {{#each transacoes}}
+        <li class="nk-transacao">
+            <strong>{{this.tipo}}</strong>
+            <span>R$ {{this.valor}}</span>
+            {{#if this.contaDestino}}
+            <small>para CPF {{this.contaDestino}}</small>
+            {{/if}}
+        </li>
+        {{/each}}
+    </ul>
+
+</div>
