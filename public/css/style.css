@@ -371,3 +371,78 @@ footer span {
 .btn-salvar:hover {
     background: #f6982d;
 }
+
+/* Página do formulário */
+.nk-form-page {
+    background: #1a1a1a;
+    min-height: 100vh;
+    padding: 40px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* Títulos das páginas (Depositar, Saque, Transferir) */
+.nk-form-page h2 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    border-left: 6px solid #ff7b00;
+    padding-left: 12px;
+}
+
+/* Container do input */
+.nk-input {
+    margin-bottom: 25px;
+}
+
+/* Labels */
+.nk-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+/* Inputs */
+.nk-input input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ff7b00;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 18px;
+}
+
+.nk-input input::placeholder {
+    color: #777;
+}
+
+/* Botão principal */
+.nk-btn {
+    width: 100%;
+    background: #ff7b00;
+    color: #fff;
+    padding: 14px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.nk-btn:hover {
+    opacity: 0.9;
+}
+
+/* Botão/Link de voltar */
+.nk-voltar {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 18px;
+    color: #ff7b00;
+}
+
+.nk-voltar:hover {
+    text-decoration: underline;
+}

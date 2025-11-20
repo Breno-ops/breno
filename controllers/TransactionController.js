@@ -1,5 +1,6 @@
 const Transaction = require('../models/Transaction')
 const User = require('../models/User')
+const { Sequelize } = require("sequelize");
 
 module.exports = class TransactionController {
 
@@ -105,12 +106,20 @@ static transferir(req, res) {
 }
 
 static async transferirPost(req, res) {
-    const { cpfDestino, valor } = req.body
+    let { cpfDestino, valor } = req.body
     const userId = req.session.userid
 
-    const origem = await User.findOne({ where: { id: userId }, raw: true })
-    const destino = await User.findOne({ where: { cpf: cpfDestino }, raw: true })
+    // remove tudo que não seja número
+    cpfDestino = cpfDestino.replace(/\D/g, "")
 
+    const origem = await User.findOne({ where: { id: userId }, raw: true })
+    const destino = await User.findOne({
+    where: { cpf: Sequelize.where(
+        Sequelize.fn('REPLACE', Sequelize.fn('REPLACE', Sequelize.fn('REPLACE', Sequelize.col('cpf'), '.', ''), '-', ''), '', ''),
+        cpfDestino
+    )},
+    raw: true
+});
     if (!destino) {
         req.flash('message', 'Conta destino não encontrada!')
         return req.session.save(() => res.redirect('/bank/transferir'))
@@ -122,12 +131,16 @@ static async transferirPost(req, res) {
     }
 
     // tira da origem
-    const saldoOrigem = Number(origem.saldo) - Number(valor)
-    await User.update({ saldo: saldoOrigem }, { where: { id: origem.id } })
+    await User.update(
+        { saldo: Number(origem.saldo) - Number(valor) },
+        { where: { id: origem.id } }
+    )
 
     // adiciona ao destino
-    const saldoDestino = Number(destino.saldo) + Number(valor)
-    await User.update({ saldo: saldoDestino }, { where: { id: destino.id } })
+    await User.update(
+        { saldo: Number(destino.saldo) + Number(valor) },
+        { where: { id: destino.id } }
+    )
 
     await Transaction.create({
         tipo: 'TRANSFERENCIA',
